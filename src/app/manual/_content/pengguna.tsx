@@ -8,6 +8,7 @@ import {
   P,
   PageHead,
   Shot,
+  Steps,
   Table,
   Ui,
 } from "../_components/primitives";
@@ -17,6 +18,82 @@ const NO = "1";
 const CH = "Pengenalan Aria";
 
 export const penggunaIntro: PageDesc[] = [
+  {
+    kind: "page",
+    id: "u1-akses",
+    part: "A",
+    chapterNo: NO,
+    chapter: CH,
+    toc: "Mengakses aplikasi Aria",
+    body: (
+      <>
+        <PageHead kicker="Bab 1" title="Mengakses Aplikasi Aria" />
+        <Cols template="1fr 78mm" gap="14mm">
+          <Col>
+            <P>
+              Aria dibuka melalui browser dan tidak memerlukan instalasi. Aplikasi
+              dapat diakses dari ponsel, tablet, maupun komputer selama perangkat
+              terhubung ke internet. Kode QR di sisi kanan membuka halaman
+              Beranda Aria secara langsung, sedangkan alamat di bawahnya dapat
+              diketik manual pada kolom alamat browser.
+            </P>
+            <H3>Membuka Aria dengan kode QR</H3>
+            <Steps>
+              <li>Buka kamera ponsel atau aplikasi pemindai kode QR.</li>
+              <li>Arahkan kamera ke kode QR hingga tautan muncul di layar.</li>
+              <li>
+                Ketuk tautan tersebut. Halaman <Ui>Beranda</Ui> Aria terbuka di
+                browser.
+              </li>
+            </Steps>
+            <H3>Membuka Aria dengan alamat</H3>
+            <Steps>
+              <li>Buka browser pada komputer, tablet, atau ponsel.</li>
+              <li>
+                Ketik alamat <Ui>aria-fe-aria-c61e.vercel.app/home</Ui> pada
+                kolom alamat, lalu tekan Enter.
+              </li>
+            </Steps>
+            <Callout label="Perangkat" kind="tip">
+              Layar komputer menampilkan peta dan panel rincian secara penuh.
+              Pada ponsel, tampilan menyesuaikan lebar layar dan menu berpindah
+              ke tombol di bagian atas.
+            </Callout>
+          </Col>
+          <Col>
+            <div
+              style={{
+                border: "0.4mm solid #0b1f4d",
+                borderRadius: "5mm",
+                padding: "8mm",
+                background: "#fff",
+                textAlign: "center",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/manual/qr-aria.svg"
+                alt="Kode QR menuju aplikasi Aria"
+                style={{ width: "58mm", height: "58mm", display: "block", margin: "0 auto" }}
+              />
+              <p
+                style={{
+                  margin: "5mm 0 0",
+                  fontSize: "10pt",
+                  fontWeight: 700,
+                  color: "#0b1f4d",
+                  wordBreak: "break-all",
+                }}
+              >
+                https://aria-fe-aria-c61e.vercel.app/home
+              </p>
+            </div>
+            <P muted>Gambar 1.1. Kode QR dan tautan aplikasi Aria.</P>
+          </Col>
+        </Cols>
+      </>
+    ),
+  },
   {
     kind: "page",
     id: "u1-tentang",
@@ -64,7 +141,7 @@ export const penggunaIntro: PageDesc[] = [
             name="02-sidebar-pengguna"
             width="58mm"
             box={[0, 0, 100, 50]}
-            n="1.1"
+            n="1.2"
             caption="Menu di sisi kiri layar."
             center
           />
